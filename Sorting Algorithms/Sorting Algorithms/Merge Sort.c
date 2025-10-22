@@ -8,90 +8,76 @@
     (Ascending Order)
 */
 
-
-// Function to merge two sorted halves into one sorted array
+// merging function
 void merge(int arr[], int left, int mid, int right) {
-    // Sizes of two temporary subarrays
-    int n1 = mid - left + 1;   // left half size
-    int n2 = right - mid;      // right half size
-
-    int L[n1], R[n2];          // temporary arrays
-
-    // Copy data into temporary arrays
-    for (int i = 0; i < n1; i++)
-        L[i] = arr[left + i];      // left half elements
-    for (int j = 0; j < n2; j++)
-        R[j] = arr[mid + 1 + j];   // right half elements
-
-    // Merge the two halves back into arr[left..right]
-    int i = 0, j = 0, k = left;
-
-    // Compare elements from L[] and R[] and copy the smaller one
-    while (i < n1 && j < n2) {
-        if (L[i] <= R[j]) {
-            arr[k] = L[i];
+    int numLeft = mid - left + 1;
+    int numRight = right - mid;
+    
+    // adding all elements of left array to new array
+    int leftArray[numLeft];
+    for(int i = 0; i < numLeft; i++)
+        leftArray[i] = arr[left + i];
+    
+    // adding all elements of right array to new array
+    int rightArray[numRight];
+    for(int i = 0; i < numRight; i++)
+        rightArray[i] = arr[mid + i + 1];
+        
+    // merging both the left-right arrays with sorting
+    int i = 0; int j = 0; int k = left;
+    while(i < numLeft && j < numRight) {
+        if(leftArray[i] <= rightArray[j]){
+            arr[k] = leftArray[i];
             i++;
         } else {
-            arr[k] = R[j];
+            arr[k] = rightArray[j];
             j++;
-        }
-        k++;
+        } k++;
     }
-
-    // Copy remaining elements of L[] if any
-    while (i < n1) {
-        arr[k] = L[i];
-        i++;
-        k++;
+    
+    // adding the remaining left elments 
+    while(i < numLeft) {
+        arr[k] = leftArray[i];
+        i++; k++;
     }
-
-    // Copy remaining elements of R[] if any
-    while (j < n2) {
-        arr[k] = R[j];
-        j++;
-        k++;
+    
+    // adding the remaining right elments
+    while(j < numRight) {
+        arr[k] = rightArray[j];
+        j++; k++;
     }
-}
+}   
 
 
-// Recursive Merge Sort function
+// dividing function 
 void mergeSort(int arr[], int left, int right) {
-    if (left < right) {
-        // Find the middle point
+    if(left < right) {
         int mid = (left + right) / 2;
-
-        // Recursively sort the left half
+        
+        // sorting left part by recurssively dividing
         mergeSort(arr, left, mid);
-
-        // Recursively sort the right half
-        mergeSort(arr, mid + 1, right);
-
-        // Merge the two sorted halves
+        
+        // sorting right part by recurssively dividing
+        mergeSort(arr, mid+1, right);
+        
+        // merging both left and right arrays 
         merge(arr, left, mid, right);
     }
 }
 
-
+// main function for implementation
 int main() {
-    int size;
-    printf("Enter Size of Array: ");
-    scanf("%d", &size);
-
-    int arr[size];
-    for (int i = 0; i < size; i++) {
-        printf("Enter Element: ");
-        scanf("%d", &arr[i]);
-    }
-
-    // Call Merge Sort on the entire array
+    int arr[5] = {4, 2, 8, 3, 9};
+    int size = sizeof(arr)/sizeof(arr[0]);
+    
+    // calling the divide function 
     mergeSort(arr, 0, size - 1);
-
-    // Print the sorted array
-    printf("\nSorted Array: ");
-    for (int i = 0; i < size; i++) {
-        printf("%d ", arr[i]);
-    }
+    
+    // printing the sorted array
+    for(int i = 0; i < size; i++)
+        printf("%d | ", arr[i]);
+    
     printf("\n");
-
+    
     return 0;
 }
