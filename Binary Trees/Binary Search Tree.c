@@ -23,7 +23,7 @@ void createTree(int element) {
         return;
     }
     
-    // declaring temp and root node 
+    // declaring temp and root/parent node 
     struct node *temp = root;
     struct node *parent = NULL;
     
@@ -42,6 +42,81 @@ void createTree(int element) {
         parent->right = newnode;
     else 
         parent->left = newnode;
+}
+
+
+// deletion function
+node* deleteNode(node* root, int key) {
+    if (root == NULL)
+        return root;
+
+    // search for the node
+    if (key < root->data)
+        root->left = deleteNode(root->left, key);
+    else if (key > root->data)
+        root->right = deleteNode(root->right, key);
+
+    // found the node
+    else {
+        // case 1: no child
+        if (root->left == NULL && root->right == NULL) {
+            free(root);
+            return NULL;
+        }
+
+        // case 2: one child
+        else if (root->left == NULL) {
+            node* temp = root->right;
+            free(root);
+            return temp;
+        }
+        else if (root->right == NULL) {
+            node* temp = root->left;
+            free(root);
+            return temp;
+        }
+
+        // case 3: two children → find inorder successor
+        else {
+            node* temp = root->right;
+            while (temp->left != NULL)
+                temp = temp->left;
+            root->data = temp->data;
+            root->right = deleteNode(root->right, temp->data);
+        }
+    }
+
+    return root;
+}
+
+
+// searching function
+void searchElement(int element) {
+
+    int found = 0; 
+    
+    // declaring temp node
+    struct node *temp = root;
+    
+    // ckecking each node->data
+    while (temp != NULL) {
+        if (temp->data == element) {
+            found = 1;
+            break;
+        } else if (element < temp->data) {
+            temp = temp->left;
+        } else {
+            temp = temp->right;
+        }
+    }
+
+    // final print statements
+    if (found)
+        printf("Element Found\n");
+    else
+        printf("Element Not Found\n");
+    
+    
 }
 
 
@@ -87,6 +162,18 @@ int main() {
         scanf("%d", &element);
         createTree(element);
     }
+    
+    // searching for element
+    int key;
+    printf("Enter Search Element: ");
+    scanf("%d", &key);
+    searchElement(key);
+
+    // deleting an element
+    int del;
+    printf("Enter Element to Delete: ");
+    scanf("%d", &del);
+    deleteNode(root, del);
     
     // calling traversal functions
     printf("Inorder: ");
