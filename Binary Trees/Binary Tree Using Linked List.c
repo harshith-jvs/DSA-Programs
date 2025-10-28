@@ -8,8 +8,9 @@ typedef struct node {
     struct node *right;
 }node;
 
-// creating the initial variables 
+// declaring the root node 
 node *root = NULL;
+
 
 // adding to the left of the tree
 void addLeft(int element){
@@ -57,7 +58,7 @@ void addRight(int element){
 }
 
 
-// functino for inorder traversal (left -- root -- right)
+// function for inorder traversal (left -- root -- right)
 void inorder(node *root){
     if(root != NULL){
         inorder(root->left);
@@ -66,7 +67,7 @@ void inorder(node *root){
     }
 }
 
-// functino for preorder traversal (root -- left -- right)
+// function for preorder traversal (root -- left -- right)
 void preorder(node *root){
     if(root != NULL){
         printf("%d | ", root->data);
@@ -75,7 +76,7 @@ void preorder(node *root){
     }
 }
 
-// functino for postorder traversal (left -- right -- root)
+// function for postorder traversal (left -- right -- root)
 void postorder(node *root){
     if(root != NULL){
         postorder(root->left);
@@ -84,6 +85,22 @@ void postorder(node *root){
     }
 }
 
+node* deleteNode(node *root, int key) {
+    if (root == NULL)
+        return NULL;
+
+    // if current node matches
+    if (root->data == key) {
+        free(root);
+        return NULL;
+    }
+
+    // recursively check in left and right subtrees
+    root->left = deleteNode(root->left, key);
+    root->right = deleteNode(root->right, key);
+
+    return root;
+}
 
 // main function
 int main() {
@@ -122,7 +139,17 @@ int main() {
 
         }
     }
-    
+
+    char choice;
+    printf("Do you want to delete a node(Y/N): ");
+    scanf(" %c", &choice);
+    if(choice == 'Y' || choice == 'y') {
+        int del;
+        printf("Enter Element: ");
+        scanf("%d", &del);
+        deleteNode(root, del);
+    }
+
     // calling traversal functions
     printf("Inorder: ");
     inorder(root);
