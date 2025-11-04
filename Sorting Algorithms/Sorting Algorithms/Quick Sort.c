@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 /*
     Quick Sort: Uses Divide and Conquer Rule
     - Pick a pivot element
@@ -10,61 +8,47 @@
     (Ascending Order)
 */
 
-// Function to swap two elements
-void swap(int *a, int *b) {
-    int temp = *a;
-    *a = *b;
-    *b = temp;
-}
+#include <stdio.h>
 
-// Partition function: places pivot correctly
-int partition(int arr[], int low, int high) {
-    int pivot = arr[high];   // choosing last element as pivot
-    int i = low - 1;         // index of smaller element
-
-    for (int j = low; j < high; j++) {
-        // if current element is smaller than or equal to pivot
-        if (arr[j] <= pivot) {
-            i++;
-            swap(&arr[i], &arr[j]);
-        }
-    }
-    // place pivot at correct position
-    swap(&arr[i + 1], &arr[high]);
-    return i + 1;
-}
-
-// QuickSort function
-void quickSort(int arr[], int low, int high) {
-    if (low < high) {
-        // partition index: pivot is placed at right position
-        int pi = partition(arr, low, high);
-
-        // Recursively sort elements before and after partition
-        quickSort(arr, low, pi - 1);   // left side
-        quickSort(arr, pi + 1, high);  // right side
-    }
-}
+void quicksort(int array[], int low, int high);
+int partition(int array[], int low, int high);
 
 int main() {
-    int size;
-    printf("Enter Size of Array: ");
-    scanf("%d", &size);
+    int myArray[] = {64, 34, 25, 12, 22, 11, 90, 5};
+    int n = sizeof(myArray) / sizeof(myArray[0]);
 
-    int arr[size];
-    for (int i = 0; i < size; i++) {
-        printf("Enter Element: ");
-        scanf("%d", &arr[i]);
+    quicksort(myArray, 0, n - 1);
+
+    printf("Sorted array: ");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", myArray[i]);
+    }
+    return 0;
+}
+
+void quicksort(int array[], int low, int high) {
+    if (low < high) {
+        int pivotIndex = partition(array, low, high);
+        quicksort(array, low, pivotIndex - 1);
+        quicksort(array, pivotIndex + 1, high);
+    }
+}
+
+int partition(int array[], int low, int high) {
+    int pivot = array[high];
+    int i = low - 1;
+
+    for (int j = low; j < high; j++) {
+        if (array[j] <= pivot) {
+            i++;
+            int temp = array[i];
+            array[i] = array[j];
+            array[j] = temp;
+        }
     }
 
-    // Apply Quick Sort
-    quickSort(arr, 0, size - 1);
-
-    // Print sorted array
-    printf("\nSorted Array: ");
-    for (int i = 0; i < size; i++) {
-        printf("%d ", arr[i]);
-    } printf("\n");
-
-    return 0;
+    int temp = array[i + 1];
+    array[i + 1] = array[high];
+    array[high] = temp;
+    return i + 1;
 }
