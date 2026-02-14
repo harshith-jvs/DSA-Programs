@@ -30,7 +30,7 @@ int main() {
 	// sorting the arrays
 	for(int i = 0; i < size - 1; i++) {
 		for(int j = i + 1; j < size; j++) {
-			if(profits[j] > profits[i]) {
+			if(profits[i] < profits[j]) {
 
 				// swapping profits
 				float temp = profits[j];
