@@ -28,20 +28,13 @@ int main(){
 
 	// Traversing through the array & sorting
 	for(int i = 0; i < size; i++){
-		// Setting minimum index as i 
-		int min = i;
-		// Checking arr[min] < arr[j]
-		// if yes then skip else set new index in min
 		for(int j = i + 1; j < size; j++){
-			if(arr[j] < arr[min]){
-				min = j;
+			if(arr[i] > arr[j]){
+				int temp = arr[i];
+				arr[i] = arr[j];
+				arr[j] = temp;
 			}
 		}
-
-		// Swap the minimum element with index i
-		int temp = arr[i];
-		arr[i] = arr[min];
-		arr[min] = temp;
 	}
 	
 
