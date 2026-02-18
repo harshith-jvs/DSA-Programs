@@ -17,7 +17,7 @@ MinMax findMinMax(int arr[], int low, int high) {
 		return result;
 	}
 
-	// when there is two elements
+	// when there are two elements
 	if(high == low + 1) {
 		if(arr[low] < arr[high]) {
 			result.min = arr[low];
